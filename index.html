@@ -417,8 +417,9 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.72);padding:64px 0 28
   .story{grid-template-columns:1fr 1fr;row-gap:40px}
   /* tablet e telefono: titolo e bussola diventano una barra fissa compatta sopra i valori */
   .vstick{position:sticky;top:var(--nav);z-index:3;display:flex;flex-direction:row;align-items:center;gap:18px;background:var(--tint);margin:0 calc(-1*var(--pad));padding:12px var(--pad);border-bottom:1px solid var(--line)}
-  .vstick h2.h{max-width:none;margin:0;font-size:clamp(20px,3.2vw,28px)}
-  .cwrap{width:clamp(76px,12vw,110px);flex:none;margin:0;order:-1}
+  .vstick h2.h{max-width:none;margin:0;font-size:calc(clamp(20px,3.2vw,28px) + 6px*var(--vk,0))}
+  .cwrap{width:calc(clamp(76px,12vw,110px) + (min(42vw,230px) - clamp(76px,12vw,110px))*var(--vk,0));flex:none;margin:0;order:-1}
+  .values{padding-top:calc(110px - 70px*var(--vk,0))}
   .readout{display:none}
   .vlist{padding-top:8px}
   .vfade{display:none}
@@ -902,7 +903,9 @@ let curV=-1;
 function valuesUpdate(){const vs=$$('.value'); if(!vs[0].offsetParent) return; let k=0; vs.forEach((v,i)=>{if(v.getBoundingClientRect().top<innerHeight*.5)k=i;});
  const nb=nav.getBoundingClientRect().bottom,lt=$('#vlist').getBoundingClientRect().top;$('#vfade').style.opacity=clamp((nb+40-lt)/80).toFixed(2);
  if(k!==curV){curV=k;vs.forEach((v,i)=>v.classList.toggle('on',i===k));const d=+vs[k].dataset.deg;$('#needle').style.transform=`rotate(${d}deg)`;$('#readout').textContent=`${String(d).padStart(3,'0')}° · ${'NESW'[k]}`;}
- $('#dial').style.transform=`rotate(${(-$('#valori').getBoundingClientRect().top/innerHeight)*10}deg)`;}
+ $('#dial').style.transform=`rotate(${(-$('#valori').getBoundingClientRect().top/innerHeight)*10}deg)`;
+ if(innerWidth<=1100){const vt=$('.vstick').getBoundingClientRect().top-nb;const vk=clamp(vt/(innerHeight*.42));const vv=$('#valori');const cur=+vv.style.getPropertyValue('--vk')||0;if(Math.abs(cur-vk)>.002)vv.style.setProperty('--vk',vk.toFixed(3));}
+ else $('#valori').style.removeProperty('--vk');}
 
 /* ---------- Mappa stilizzata contatti ---------- */
 function drawMap(){const b=$('#mapbox'),w=b.clientWidth,h=b.clientHeight;if(!w)return;let s='';
