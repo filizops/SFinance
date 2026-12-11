@@ -929,8 +929,9 @@ function rectPts(x,y,w,h){const p=[];for(let i=0;i<12;i++)p.push([x,lerp(y+h,y,i
  for(let i=0;i<24;i++){const t=i/24;p.push(t<.5?[x+w*t*2,y]:[x+w,y+h*(t-.5)*2]);}
  for(let i=0;i<12;i++)p.push([lerp(x+w,x,i/12),y+h]);return p;}
 function cover(bx,by,bw,bh,fx,fy,z){const s=Math.max(bw/IW,bh/IH)*z,w=IW*s,h=IH*s;let x=bx+bw/2-fx*w,y=by+bh/2-fy*h;x=Math.min(bx,Math.max(bx+bw-w,x));y=Math.min(by,Math.max(by+bh-h,y));return[x,y,w,h];}
-let gl,U2={},cv,glOK=false;
-function initGL(){if(matchMedia('(pointer:coarse),(max-width:760px)').matches)return;try{cv=document.createElement('canvas');media.insertBefore(cv,$('#shade'));gl=cv.getContext('webgl',{antialias:false});if(!gl)throw 0;cv.addEventListener('webglcontextlost',()=>{glOK=false;cv.remove();img.style.visibility='visible';});
+let gl,U2={},cv,glOK=false,glChecked=0;
+function glFail(){glOK=false;if(cv)cv.remove();cv=null;img.style.visibility='visible';}
+function initGL(){try{cv=document.createElement('canvas');media.insertBefore(cv,$('#shade'));gl=cv.getContext('webgl',{antialias:false});if(!gl)throw 0;cv.addEventListener('webglcontextlost',glFail);
  const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
  const fs=`precision highp float;uniform sampler2D img,wat;uniform vec2 res;uniform vec4 dst;uniform float t,dpr;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
@@ -960,7 +961,7 @@ function renderHero(now){
  media.style.clipPath='polygon('+A.map((a,i)=>`${lerp(a[0],B[i][0],m).toFixed(1)}px ${lerp(a[1],B[i][1],m).toFixed(1)}px`).join(',')+')';
  const t=(now-T0)/1000,dA=cover(bx,by,bw,bh,.42,.5,1+.035*Math.sin(t*.12)),dB=cover(0,0,sw,sh,.46,.62,1.06+.03*Math.sin(t*.12));
  const d=dA.map((v,i)=>lerp(v,dB[i],m));d[0]+=Math.sin(t*.23)*5;d[1]+=Math.sin(t*.37)*4;
- if(glOK){const r=Math.min(devicePixelRatio||1,2);gl.uniform2f(U2.res,cv.width,cv.height);gl.uniform4f(U2.dst,d[0],d[1],d[2],d[3]);gl.uniform1f(U2.t,reduce?0:t);gl.uniform1f(U2.dpr,r);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
+ if(glOK){const r=Math.min(devicePixelRatio||1,2);gl.uniform2f(U2.res,cv.width,cv.height);gl.uniform4f(U2.dst,d[0],d[1],d[2],d[3]);gl.uniform1f(U2.t,reduce?0:t);gl.uniform1f(U2.dpr,r);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);if(glChecked<3){glChecked++;try{const px=new Uint8Array(4);let ok=0;[[.5,.5],[.4,.7],[.6,.3]].forEach(([a,b])=>{const x=Math.round((d[0]+d[2]*a)*r),y=Math.round(cv.height-(d[1]+d[3]*b)*r);if(x>0&&y>0&&x<cv.width&&y<cv.height){gl.readPixels(x,y,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);if(px[3]>0&&(px[0]+px[1]+px[2])>0)ok++;}else ok++;});if(gl.getError()===gl.CONTEXT_LOST_WEBGL||ok===0)glFail();}catch(e){glFail();}}}
  else Object.assign(img.style,{inset:'auto',left:d[0]+'px',top:d[1]+'px',width:d[2]+'px',height:d[3]+'px',objectFit:'fill'});
  const fo=clamp((p-.03)/.28);$('#heroCopy').style.opacity=1-fo;$('#heroCopy').style.transform=`translateY(${-fo*40}px)`;
  const q=clamp((p-.6)/.22);$('#hquote').style.opacity=q;$('#hquote').style.transform=`translateY(${(1-q)*24}px)`;
