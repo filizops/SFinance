@@ -930,7 +930,7 @@ function rectPts(x,y,w,h){const p=[];for(let i=0;i<12;i++)p.push([x,lerp(y+h,y,i
  for(let i=0;i<12;i++)p.push([lerp(x+w,x,i/12),y+h]);return p;}
 function cover(bx,by,bw,bh,fx,fy,z){const s=Math.max(bw/IW,bh/IH)*z,w=IW*s,h=IH*s;let x=bx+bw/2-fx*w,y=by+bh/2-fy*h;x=Math.min(bx,Math.max(bx+bw-w,x));y=Math.min(by,Math.max(by+bh-h,y));return[x,y,w,h];}
 let gl,U2={},cv,glOK=false;
-function initGL(){try{cv=document.createElement('canvas');media.insertBefore(cv,$('#shade'));gl=cv.getContext('webgl',{antialias:false});if(!gl)throw 0;
+function initGL(){if(matchMedia('(pointer:coarse),(max-width:760px)').matches)return;try{cv=document.createElement('canvas');media.insertBefore(cv,$('#shade'));gl=cv.getContext('webgl',{antialias:false});if(!gl)throw 0;cv.addEventListener('webglcontextlost',()=>{glOK=false;cv.remove();img.style.visibility='visible';});
  const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
  const fs=`precision highp float;uniform sampler2D img,wat;uniform vec2 res;uniform vec4 dst;uniform float t,dpr;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
