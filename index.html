@@ -904,8 +904,14 @@ function valuesUpdate(){const vs=$$('.value'); if(!vs[0].offsetParent) return; l
  const nb=nav.getBoundingClientRect().bottom,lt=$('#vlist').getBoundingClientRect().top;$('#vfade').style.opacity=clamp((nb+40-lt)/80).toFixed(2);
  if(k!==curV){curV=k;vs.forEach((v,i)=>v.classList.toggle('on',i===k));const d=+vs[k].dataset.deg;$('#needle').style.transform=`rotate(${d}deg)`;$('#readout').textContent=`${String(d).padStart(3,'0')}° · ${'NESW'[k]}`;}
  $('#dial').style.transform=`rotate(${(-$('#valori').getBoundingClientRect().top/innerHeight)*10}deg)`;
- if(innerWidth<=1100){const vt=$('.vstick').getBoundingClientRect().top-nb;const vk=clamp(vt/(innerHeight*.42));const vv=$('#valori');const cur=+vv.style.getPropertyValue('--vk')||0;if(Math.abs(cur-vk)>.002)vv.style.setProperty('--vk',vk.toFixed(3));}
- else $('#valori').style.removeProperty('--vk');}
+ const ndl=$('#needle');
+ if(innerWidth<=1100){const vt=$('.vstick').getBoundingClientRect().top-nb;const vk=clamp(vt/(innerHeight*.42));const vv=$('#valori');const cur=+vv.style.getPropertyValue('--vk')||0;if(Math.abs(cur-vk)>.002)vv.style.setProperty('--vk',vk.toFixed(3));
+  /* lancetta continua: gira mentre la bussola si rimpicciolisce e avanza con lo scroll tra N-E-S-W */
+  const ref=innerHeight*.5,tp=vs.map(v=>v.getBoundingClientRect().top);let f=0;
+  for(let i=0;i<tp.length-1;i++){if(ref>=tp[i])f=i+clamp((ref-tp[i])/(tp[i+1]-tp[i]));}
+  const e=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;const fi=Math.floor(f),fr=f-fi;
+  const ang=(fi+e(fr))*90-360*e(vk);ndl.style.transition='none';ndl.style.transform=`rotate(${ang.toFixed(1)}deg)`;}
+ else {$('#valori').style.removeProperty('--vk');ndl.style.transition='';}}
 
 /* ---------- Mappa stilizzata contatti ---------- */
 function drawMap(){const b=$('#mapbox'),w=b.clientWidth,h=b.clientHeight;if(!w)return;let s='';
