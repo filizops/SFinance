@@ -962,7 +962,7 @@ function renderHero(now){
  const t=(now-T0)/1000,dA=cover(bx,by,bw,bh,.42,.5,1+.035*Math.sin(t*.12)),dB=cover(0,0,sw,sh,.46,.62,1.06+.03*Math.sin(t*.12));
  const d=dA.map((v,i)=>lerp(v,dB[i],m));d[0]+=Math.sin(t*.23)*5;d[1]+=Math.sin(t*.37)*4;
  if(glOK){const r=Math.min(devicePixelRatio||1,2);gl.uniform2f(U2.res,cv.width,cv.height);gl.uniform4f(U2.dst,d[0],d[1],d[2],d[3]);gl.uniform1f(U2.t,reduce?0:t);gl.uniform1f(U2.dpr,r);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);if(glChecked<3){glChecked++;try{const px=new Uint8Array(4);let ok=0;[[.5,.5],[.4,.7],[.6,.3]].forEach(([a,b])=>{const x=Math.round((d[0]+d[2]*a)*r),y=Math.round(cv.height-(d[1]+d[3]*b)*r);if(x>0&&y>0&&x<cv.width&&y<cv.height){gl.readPixels(x,y,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);if(px[3]>0&&(px[0]+px[1]+px[2])>0)ok++;}else ok++;});if(gl.getError()===gl.CONTEXT_LOST_WEBGL||ok===0)glFail();}catch(e){glFail();}}}
- else Object.assign(img.style,{inset:'auto',left:d[0]+'px',top:d[1]+'px',width:d[2]+'px',height:d[3]+'px',objectFit:'fill'});
+ else Object.assign(img.style,{inset:'auto',maxWidth:'none',maxHeight:'none',left:d[0]+'px',top:d[1]+'px',width:d[2]+'px',height:d[3]+'px',objectFit:'fill'});
  const fo=clamp((p-.03)/.28);$('#heroCopy').style.opacity=1-fo;$('#heroCopy').style.transform=`translateY(${-fo*40}px)`;
  const q=clamp((p-.6)/.22);$('#hquote').style.opacity=q;$('#hquote').style.transform=`translateY(${(1-q)*24}px)`;
  $('#shade').style.setProperty('--s',(.08+q*.25).toFixed(3));$('#shade').style.opacity=m;
