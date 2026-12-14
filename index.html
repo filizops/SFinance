@@ -187,7 +187,10 @@ body.ready .hero h1 .ln:nth-child(4)>span{transition-delay:.21s}
 .tomb:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(1,43,66,.08)}
 .tomb .top{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);font-weight:600}
 .tomb .yr{font-family:var(--serif);font-style:italic;font-size:21px;letter-spacing:0;text-transform:none;color:var(--teal-ink);font-weight:400}
-.tomb h4{margin-top:22px;font-size:18px;font-weight:600;color:var(--navy);line-height:1.25;letter-spacing:-.005em}
+.tomb .lgbox{margin-top:18px;height:46px;display:flex;align-items:center}
+.tomb .lg{display:block;position:relative;overflow:hidden;flex:none}
+.tomb .lg img{position:absolute;max-width:none;height:auto;display:block}
+.tomb h4{margin-top:14px;font-size:18px;font-weight:600;color:var(--navy);line-height:1.25;letter-spacing:-.005em}
 .tomb .sec{font-size:13px;color:var(--faint);margin-top:4px;line-height:1.4}
 .tomb .op{margin-top:16px;font-size:13.5px;line-height:1.5;color:rgba(11,35,51,.78);flex:1}
 .tomb .am{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
@@ -810,26 +813,29 @@ const ARW='<svg class="arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"
 /* ---------- Dati ---------- */
 const deals=[
  {y:2026,co:'Oltre le Cime S.r.l.',sec:'Hospitality',c:'fin',op:'Finanziamento da Banca di Credito Cooperativo Valdostana (BCCV) con il supporto di Alpifidi S.c. per la ristrutturazione e riqualificazione di una struttura turistico ricettiva a Pré-Saint-Didier (AO).',am:null},
- {y:2025,co:'Oltre',sec:'Costruzioni civili',c:'fin',op:'Finanziamento da Tyché Bank per l’acquisto e la ristrutturazione di un immobile residenziale nel comune di Rapallo (GE).',am:'€ 3.200.000'},
- {y:2025,co:'Oltre Industrie',sec:'Opere infrastrutturali, edilizia e impiantistica',c:'fin',op:'Linea di factoring da Generalfinance per sostenere l’esecuzione del portafoglio commesse per il 2025 e il 2026.',am:'€ 3.000.000'},
+ {y:2025,co:'Oltre',lg:['2025/12/track-record-oltre.jpeg',187,97,405,183],sec:'Costruzioni civili',c:'fin',op:'Finanziamento da Tyché Bank per l’acquisto e la ristrutturazione di un immobile residenziale nel comune di Rapallo (GE).',am:'€ 3.200.000'},
+ {y:2025,co:'Oltre Industrie',lg:['2026/06/track-record-Oltre-industrie.jpeg',221,87,380,203],sec:'Opere infrastrutturali, edilizia e impiantistica',c:'fin',op:'Linea di factoring da Generalfinance per sostenere l’esecuzione del portafoglio commesse per il 2025 e il 2026.',am:'€ 3.000.000'},
  {y:2025,co:'Gabba Dieci S.r.l.',sec:'Immobili di pregio, Milano',c:'rist',op:'Finanziamento da Tyché Bank per completare il turnaround e sostenere il piano di continuità aziendale, chiudendo anticipatamente l’Accordo Finanziario ex art.56.',am:'€ 2.000.000'},
  {y:2025,co:'Operazione riservata',sec:'Costruzioni residenziali',c:'fin',op:'Finanziamento strutturato in tre linee – Acquisition, Iva e Capex – erogato da Illimity Bank S.p.A. per l’acquisizione e riqualificazione di un immobile in Corso Italia, Milano.',am:'€ 30.000.000'},
- {y:2024,co:'Spaziobio S.r.l.',sec:'Certificazione biologica',c:'ma',op:'Acquisizione del 67% delle quote societarie di Bios S.r.l., Ente certificatore della produzione biologica operativo dal 1999 in Italia e all’Estero.',am:'€ 1.500.000'},
- {y:2024,co:'Sikeli Archivi',sec:'Gestione documentale e digitalizzazione',c:'ma',op:'Target nell’ambito di un’operazione di LBO.',am:'€ 4.400.000'},
+ {y:2024,co:'Spaziobio S.r.l.',lg:['2025/11/track-record-Spaziobio.jpeg',222,355,371,499],sec:'Certificazione biologica',c:'ma',op:'Acquisizione del 67% delle quote societarie di Bios S.r.l., Ente certificatore della produzione biologica operativo dal 1999 in Italia e all’Estero.',am:'€ 1.500.000'},
+ {y:2024,co:'Sikeli Archivi',lg:['2025/03/track-record-Sikeliarchivi.jpeg',86,101,512,157],sec:'Gestione documentale e digitalizzazione',c:'ma',op:'Target nell’ambito di un’operazione di LBO.',am:'€ 4.400.000'},
  {y:2024,co:'Spira Virdis S.r.l.',sec:'Alga spirulina – alimentare e nutraceutico',c:'fin',op:'Finanziamento garantito dal Fondo di garanzia MCC per un impianto tecnologico di fotobioreattori per la produzione di alghe.',am:'€ 5.000.000'},
  {y:2024,co:'Gabba Dieci S.r.l.',sec:'Immobili di pregio, Milano',c:'rist',op:'Accordo Finanziario in attuazione del piano di risanamento ex art.56 CCII.',am:'€ 10.500.000'},
  {y:2024,co:'BSolar S.r.l.',sec:'Energie rinnovabili',c:'fin',op:'Finanziamento garantito dal Fondo di garanzia MCC per la realizzazione di un impianto fotovoltaico da 1,8 MW.',am:'€ 2.250.000'},
- {y:2024,co:'Polidiagnostico',sec:'Radiologia e diagnostica per immagini',c:'fin',op:'Finanziamento garantito dal Fondo di garanzia MCC per un nuovo centro diagnostico nel comune di Lissone (MB).',am:'€ 3.000.000'},
+ {y:2024,co:'Polidiagnostico',lg:['2024/12/track-record-polidiagnostico.jpeg',145,105,463,221],sec:'Radiologia e diagnostica per immagini',c:'fin',op:'Finanziamento garantito dal Fondo di garanzia MCC per un nuovo centro diagnostico nel comune di Lissone (MB).',am:'€ 3.000.000'},
  {y:2023,co:'G48 S.r.l.',sec:'Costruzioni residenziali',c:'fin',op:'Finanziamento garantito dal Fondo di garanzia MCC per una nuova costruzione residenziale nel Comune di Milano.',am:'€ 5.000.000'},
- {y:2023,co:'NR',sec:'Costruzioni civili e restauro',c:'fin',op:'Finanziamento garantito dal Fondo di garanzia MCC per l’acquisto e la ristrutturazione di un palazzo storico.',am:'€ 5.000.000'},
- {y:2023,co:'Hermitage Resort & Thermal Spa',sec:'Hotellerie di alto livello',c:'fin',op:'Finanziamento garantito dal Fondo di garanzia MCC per l’acquisizione di una struttura alberghiera.',am:'€ 5.000.000'},
- {y:2023,co:'4 Streets',sec:'Tunnel e opere in sotterraneo',c:'fin',op:'Finanziamento garantito dal Fondo di garanzia MCC per investimenti e acquisto macchinari.',am:'€ 2.500.000'},
- {y:2023,co:'Lovit',sec:'Produzione televisiva e cinematografica',c:'fin',op:'Finanziamento per investimenti garantito dal Fondo di garanzia MCC.',am:'€ 1.000.000'},
- {y:2019,co:'Gruppo Nettuno S.p.A.',sec:'Ristrutturazione del debito',c:'rist',op:'Accordi finanziari di ristrutturazione di debiti bancari e leasing.',am:'€ 55.000.000'},
- {y:2015,co:'Multi Service S.r.l.',sec:'Gestione di terminal portuali',c:'ma',op:'Acquisita da Porto di Carrara.',am:'Non divulgato'}
+ {y:2023,co:'NR',lg:['2024/12/track-record-Napitalba.jpeg',240,98,360,215],sec:'Costruzioni civili e restauro',c:'fin',op:'Finanziamento garantito dal Fondo di garanzia MCC per l’acquisto e la ristrutturazione di un palazzo storico.',am:'€ 5.000.000'},
+ {y:2023,co:'Hermitage Resort & Thermal Spa',lg:['2024/12/track-record-Hermitage.jpeg',176,81,419,242],sec:'Hotellerie di alto livello',c:'fin',op:'Finanziamento garantito dal Fondo di garanzia MCC per l’acquisizione di una struttura alberghiera.',am:'€ 5.000.000'},
+ {y:2023,co:'4 Streets',lg:['2024/12/track-record-4street.jpeg',217,80,373,244],sec:'Tunnel e opere in sotterraneo',c:'fin',op:'Finanziamento garantito dal Fondo di garanzia MCC per investimenti e acquisto macchinari.',am:'€ 2.500.000'},
+ {y:2023,co:'Lovit',lg:['2024/12/Lovit.jpeg',144,96,454,232],sec:'Produzione televisiva e cinematografica',c:'fin',op:'Finanziamento per investimenti garantito dal Fondo di garanzia MCC.',am:'€ 1.000.000'},
+ {y:2019,co:'Gruppo Nettuno S.p.A.',lg:['2025/03/Gruppo-Nettuno.jpeg',184,69,407,197],sec:'Ristrutturazione del debito',c:'rist',op:'Accordi finanziari di ristrutturazione di debiti bancari e leasing.',am:'€ 55.000.000'},
+ {y:2015,co:'Multi Service S.r.l.',lg:['2025/03/Multi-service.jpeg',113,60,482,160],sec:'Gestione di terminal portuali',c:'ma',op:'Acquisita da Porto di Carrara.',am:'Non divulgato'}
 ];
 const TYPE={ma:'M&A',fin:'Finanziamento',rist:'Ristrutturazione'};
-const tomb=d=>`<article class="tomb" data-c="${d.c}"><div class="top"><span>${TYPE[d.c]}</span><span class="yr">${d.y}</span></div><h4>${d.co}</h4><div class="sec">${d.sec}</div><p class="op">${d.op}</p><div class="am">${d.am&&/\d/.test(d.am)?`<b>${d.am}</b>`:`<b class="na">${d.am||'Importo non indicato'}</b>`}<span>Financial Advisor</span></div></article>`;
+const LGU='https://signaturefinance.it/wp-content/uploads/';
+/* loghi ritagliati dalle schede del sito attuale (immagini 600x911): mostra solo l'area del logo */
+const logoHTML=d=>{if(!d.lg)return'';const[f,x0,y0,x1,y1]=d.lg,w=x1-x0,h=y1-y0,k=Math.min(46/h,170/w);return`<span class="lg" style="width:${Math.round(w*k)}px;height:${Math.round(h*k)}px"><img src="${LGU+f}" alt="Logo ${d.co}" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="width:${(600*k).toFixed(1)}px;left:${(-x0*k).toFixed(1)}px;top:${(-y0*k).toFixed(1)}px" onerror="this.parentNode.remove()"></span>`;};
+const tomb=d=>`<article class="tomb" data-c="${d.c}"><div class="top"><span>${TYPE[d.c]}</span><span class="yr">${d.y}</span></div><div class="lgbox">${logoHTML(d)}</div><h4>${d.co}</h4><div class="sec">${d.sec}</div><p class="op">${d.op}</p><div class="am">${d.am&&/\d/.test(d.am)?`<b>${d.am}</b>`:`<b class="na">${d.am||'Importo non indicato'}</b>`}<span>Financial Advisor</span></div></article>`;
 $('#homeDeals').innerHTML=deals.slice(0,4).map(tomb).join('');
 $('#allDeals').innerHTML=deals.map(tomb).join('');
 $$('#chips .chip').forEach(ch=>{const f=ch.dataset.f,n=f==='all'?deals.length:deals.filter(d=>d.c===f).length;ch.insertAdjacentHTML('beforeend',`<span class="c" aria-hidden="true">${n}</span>`);});
